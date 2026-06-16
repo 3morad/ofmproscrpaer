@@ -1,0 +1,9 @@
+node_modules/
+.env
+config/settings.json
+data/browser-profile/
+data/runs/
+data/discovery/*.raw.json
+data/discovery/login-check.json
+.claude/
+*.log

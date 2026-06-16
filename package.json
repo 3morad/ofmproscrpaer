@@ -1,0 +1,25 @@
+{
+  "name": "ofm-pro-scraper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Network-first OFM Pro analytics scraper with normalized Airtable sync.",
+  "scripts": {
+    "start": "node src/server.js",
+    "login": "node src/cli.js login",
+    "discover": "node src/cli.js discover",
+    "scrape": "node src/cli.js scrape",
+    "sync": "node src/cli.js sync",
+    "performance": "node src/cli.js performance",
+    "test": "node --test",
+    "schedule:install": "powershell -ExecutionPolicy Bypass -File scripts/install-task.ps1",
+    "schedule:remove": "powershell -ExecutionPolicy Bypass -File scripts/remove-task.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "playwright": "^1.60.0"
+  }
+}

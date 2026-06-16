@@ -1,0 +1,66 @@
+{
+  "ofm": {
+    "baseUrl": "https://app.ofmpro.com",
+    "apiBaseUrl": "https://api.ofmpro.com",
+    "storageDir": "data/browser-profile",
+    "headless": false,
+    "dateRangeLabel": "Last 30 days",
+    "navigationTimeoutMs": 60000,
+    "requestCapture": {
+      "maxBodyBytes": 1000000,
+      "urlAllowlist": [
+        "api",
+        "analytics",
+        "account",
+        "accounts",
+        "creator",
+        "creators",
+        "history",
+        "media",
+        "metrics",
+        "snapshot",
+        "video",
+        "videos"
+      ]
+    }
+  },
+  "discovery": {
+    "startPaths": [
+      "/dashboard/accounts",
+      "/dashboard/creators"
+    ],
+    "platforms": [
+      { "key": "instagram", "label": "Instagram", "param": "INSTAGRAM" },
+      { "key": "tiktok", "label": "TikTok", "param": "TIKTOK" },
+      { "key": "x", "label": "Twitter / X", "param": "TWITTER" }
+    ],
+    "reviewFile": "data/discovery/accounts.review.json",
+    "requireReviewBeforeSync": true,
+    "expectedCreatorCount": 9,
+    "expectedAccountCount": 90,
+    "minimumCreatorCount": 7,
+    "minimumAccountCount": 75
+  },
+  "scrape": {
+    "retryCount": 2,
+    "retryDelayMs": 3000,
+    "accountConcurrency": 1,
+    "captureScreenshots": false,
+    "maxHistoryPages": 20,
+    "historyUiFallback": false,
+    "topVideosUiFallback": false,
+    "overviewUiFallback": false,
+    "directApiRequestTimeoutMs": 10000,
+    "initialPageTimeoutMs": 12000,
+    "uiWaitMs": 8000,
+    "uiNetworkIdleMs": 3000,
+    "pageSettleMs": 600,
+    "ensureDateRange": false
+  },
+  "airtable": {
+    "batchSize": 10,
+    "requestsPerSecond": 4,
+    "typecast": true,
+    "linkRecords": true
+  }
+}

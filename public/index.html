@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OFM Pro — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span class="logo-mark">&#9672;</span>
+        <div class="logo-text">
+          <span class="logo-title">OFM Pro</span>
+          <span class="logo-sub">Scraper Dashboard</span>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-footer">
+        <div class="status-pill" id="globalStatus">
+          <span class="status-dot idle"></span>
+          <span class="status-label">Idle</span>
+        </div>
+        <button class="btn btn-danger btn-sm stop-global" id="globalStopBtn" onclick="stopOperation()" style="display:none">Stop</button>
+      </div>
+    </aside>
+    <main id="content"></main>
+  </div>
+  <div id="toasts"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
