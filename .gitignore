@@ -5,5 +5,16 @@ data/browser-profile/
 data/runs/
 data/discovery/*.raw.json
 data/discovery/login-check.json
+data/session/
 .claude/
+.agents/
+skills-lock.json
+conversation.md
 *.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp

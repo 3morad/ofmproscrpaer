@@ -31,6 +31,9 @@ async function main() {
     case "performance":
       await performance(settings, options);
       break;
+    case "daily":
+      await daily(settings, options);
+      break;
     default:
       printHelp();
       process.exitCode = command ? 1 : 0;
@@ -173,6 +176,51 @@ async function performance(settings, options) {
   }
 }
 
+// Full unattended pipeline for the scheduler: discover the current OFM account
+// list, auto-approve the review, then scrape + sync to the Performance tables.
+async function daily(settings, options) {
+  assertPerformanceConfigured(settings);
+  const headless = toBool(options.headless, true);
+
+  // 1) Discover the current account list from OFM.
+  const discRunId = makeRunId("discover");
+  const discRunDir = path.join(settings.paths.runsDir, discRunId);
+  await ensureDir(discRunDir);
+  console.log("[1/3] Discovering accounts...");
+  const review = await runDiscovery(settings, { runId: discRunId, runDir: discRunDir, headless });
+  console.log(`Discovered ${review.counts.creators} creators / ${review.counts.accounts} accounts.`);
+
+  // Safety net: don't auto-approve + scrape on a clearly broken discovery.
+  if (review.counts.accounts < settings.discovery.minimumAccountCount) {
+    throw new Error(
+      `Discovery found only ${review.counts.accounts} accounts (minimum ${settings.discovery.minimumAccountCount}). Aborting before scrape so the previous data isn't replaced with a bad run.`,
+    );
+  }
+
+  // 2) Auto-confirm the review so the scrape can run unattended.
+  review.reviewed = true;
+  review.status = "reviewed";
+  for (const account of review.accounts || []) account.needsReview = false;
+  await writeJson(settings.paths.reviewFile, review);
+  console.log("[2/3] Review auto-confirmed.");
+
+  // 3) Scrape + sync to the platform Performance tables.
+  console.log("[3/3] Scraping + syncing to Performance...");
+  const perfRunId = makeRunId("performance");
+  const perfRunDir = path.join(settings.paths.runsDir, perfRunId);
+  const run = await runScrape(settings, { runId: perfRunId, runDir: perfRunDir, dryRun: false, headless });
+  const summary = await syncPerformanceFromRun(settings, run);
+  await writeJson(path.join(perfRunDir, "performance-summary.json"), summary);
+
+  console.log("Daily run complete:");
+  console.log(`- scraped ${run.summary.scrapedAccounts}/${run.summary.requestedAccounts} accounts (failed ${run.summary.failedAccounts})`);
+  for (const [platform, info] of Object.entries(summary.perPlatform || {})) {
+    console.log(`  ${platform} -> ${info.table}: ${info.rowsUpserted}/${info.candidateRows} rows`);
+  }
+  if (summary.createdAccounts) console.log(`- auto-created ${summary.createdAccounts} Account records`);
+  if (summary.unmatchedAccounts) console.log(`- unmatched accounts (creator not in Airtable): ${summary.unmatchedAccounts}`);
+}
+
 function printHelp() {
   console.log(`
 OFM Pro Analytics Scraper
@@ -183,6 +231,7 @@ Commands:
   npm run scrape -- --dry-run   Scrape analytics and write local artifacts only
   npm run sync                  Scrape and sync normalized records to Airtable
   npm run performance           Scrape and upsert daily metrics to the Performance base
+  npm run daily                 Discover + auto-approve review + scrape + sync (used by the scheduler)
 
 Useful options:
   --headless                    Run browser headless

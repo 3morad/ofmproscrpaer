@@ -11,7 +11,7 @@ $localStart = $targetUtc.ToLocalTime()
 
 $action = New-ScheduledTaskAction `
   -Execute $node `
-  -Argument "src\cli.js performance --headless" `
+  -Argument "src\cli.js daily --headless" `
   -WorkingDirectory $projectRoot
 
 $trigger = New-ScheduledTaskTrigger -Daily -At $localStart
@@ -26,7 +26,7 @@ Register-ScheduledTask `
   -Action $action `
   -Trigger $trigger `
   -Settings $settings `
-  -Description "Daily OFM Pro scrape + sync to Instagram/TikTok/X Performance tables at 00:00 UTC+1 (23:00 UTC)." `
+  -Description "Daily OFM Pro discover + scrape + sync to Instagram/TikTok/X Performance tables at 00:00 UTC+1 (23:00 UTC)." `
   -Force | Out-Null
 
 Write-Host "Installed scheduled task '$taskName' at local time $($localStart.ToString('HH:mm')) (= 00:00 UTC+1 / 23:00 UTC)."

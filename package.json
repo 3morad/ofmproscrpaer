@@ -11,6 +11,7 @@
     "scrape": "node src/cli.js scrape",
     "sync": "node src/cli.js sync",
     "performance": "node src/cli.js performance",
+    "daily": "node src/cli.js daily",
     "test": "node --test",
     "schedule:install": "powershell -ExecutionPolicy Bypass -File scripts/install-task.ps1",
     "schedule:remove": "powershell -ExecutionPolicy Bypass -File scripts/remove-task.ps1"
