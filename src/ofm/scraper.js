@@ -19,6 +19,7 @@ export async function loadActiveAccounts(settings, options = {}) {
   const review = await loadDiscoveryReview(settings);
   const validation = validateDiscoveryReview(review, settings, {
     allowUnreviewed: options.allowUnreviewed || options.dryRun || false,
+    includeInactive: options.includeInactive ?? settings.scrape?.includeInactive ?? false,
   });
   if (!validation.ok && !options.allowInvalid) {
     throw new Error(validation.errors.join("\n"));

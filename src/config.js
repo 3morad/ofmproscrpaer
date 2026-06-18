@@ -61,6 +61,9 @@ const defaultSettings = {
     uiNetworkIdleMs: 3000,
     pageSettleMs: 600,
     ensureDateRange: false,
+    // Scrape every discovered account, even ones OFM marks inactive (OFM's
+    // active/inactive flag can be wrong / out of sync).
+    includeInactive: true,
   },
   airtable: {
     batchSize: 10,

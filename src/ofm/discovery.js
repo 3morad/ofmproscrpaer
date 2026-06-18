@@ -217,9 +217,13 @@ export async function loadDiscoveryReview(settings) {
   return readJson(settings.paths.reviewFile);
 }
 
-export function validateDiscoveryReview(review, settings, { allowUnreviewed = false } = {}) {
+export function validateDiscoveryReview(review, settings, { allowUnreviewed = false, includeInactive = false } = {}) {
   const errors = [];
-  const activeAccounts = (review.accounts || []).filter((account) => account.active !== false);
+  // When includeInactive is set, scrape every discovered account regardless of
+  // OFM's active/inactive flag (which can be out of sync).
+  const activeAccounts = (review.accounts || []).filter(
+    (account) => includeInactive || account.active !== false,
+  );
   const activeCreators = new Set(activeAccounts.map((account) => account.creatorKey).filter(Boolean));
 
   if (settings.discovery.requireReviewBeforeSync && !allowUnreviewed && review.reviewed !== true) {
